@@ -9,7 +9,7 @@ Frontend for an NFL pool ("quiniela") app: weekly predictions, survivor pool, st
 ```bash
 npm run dev        # dev server (Turbopack), http://localhost:3000
 npm run build
-npm run lint
+npm run typecheck && npm run lint
 npx tsc --noEmit   # typecheck only
 ```
 
@@ -23,10 +23,10 @@ There is no test framework or test script.
 
 There are no REST-style resources. Nearly every call, reads included, is a `POST` through `api/axiosInstance.ts` (cookies sent, 15s timeout) to one of a few generic endpoints. The IDs in the payload select the operation:
 
-| Endpoint | Payload |
-| --- | --- |
-| `/Query/Consulta` | `idProceso`, `idQuery`, `parmRemp: { $1, $2, ... }` |
-| `/Query/Procedure` | `idProceso`, `idProcedure`, `parmRemp: { $1, $2, ... }` |
+| Endpoint                                      | Payload                                                                                                |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `/Query/Consulta`                             | `idProceso`, `idQuery`, `parmRemp: { $1, $2, ... }`                                                    |
+| `/Query/Procedure`                            | `idProceso`, `idProcedure`, `parmRemp: { $1, $2, ... }`                                                |
 | `/Crud/Crea`, `/Crud/Modifica`, `/Crud/BulkU` | `idProceso`, `model` (DB table), `data` with DB column names (`ID_PARTICIPANTE`); an array for `BulkU` |
 
 `parmRemp` parameters are positional. The IDs are defined by the backend and cannot be derived here: reuse them from an existing hook or ask, never invent them.
