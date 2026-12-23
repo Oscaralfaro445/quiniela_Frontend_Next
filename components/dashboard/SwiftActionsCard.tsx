@@ -7,6 +7,7 @@ const infoButtons = [
   { title: "Clasificación", path: "/standings" },
   { title: "Resultados", path: "/scores" },
   { title: "Survivor", path: "/survivor" },
+  { title: "Asistente Survivor", path: "/survivor/assistant" },
   { title: "Activar Survivor", path: "/captures/survivorActivation" },
   { title: "Ganancias", path: "/earnings" },
   { title: "Simulador", path: "/simulator" },
